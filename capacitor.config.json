@@ -1,0 +1,6 @@
+{
+  "appId": "com.mashwar.demo",
+  "appName": "مشوار",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}
