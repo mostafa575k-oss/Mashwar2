@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مشوار – نسخة المستخدم</title>
+<meta name="claude:search" content="نموذج تفاعلي بالعربي لتطبيق توصيل جماعي على شكل تطبيق موبايل. العميل يطلب والسايق اللي رايح مشوار يقبل، الأجرة معلّقة لحد التسليم بكود وصور، مع تقييم وعمولة من الطرفين ولوحة للمالك.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"><style>
+:root{--bg:#f0fdfa;--card:#fff;--tx:#134e4a;--mut:#64748b;--bd:#ccfbf1;--ac:#0d9488;--act:#fff;--soft:#d1fae5;--softt:#065f46;--warn:#fef3c7;--warnt:#92400e;--bad:#fee2e2;--badt:#991b1b;--hd:#0d9488}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1716;--card:#13221f;--tx:#e6f6f3;--mut:#9bb3ae;--bd:#24403b;--ac:#2dd4bf;--act:#042f2a;--soft:#12332b;--softt:#7ee8c6;--warn:#3a2f10;--warnt:#f1cf7a;--bad:#3b1a1a;--badt:#f5a3a3;--hd:#0f766e}}
+:root[data-theme="dark"]{--bg:#0b1716;--card:#13221f;--tx:#e6f6f3;--mut:#9bb3ae;--bd:#24403b;--ac:#2dd4bf;--act:#042f2a;--soft:#12332b;--softt:#7ee8c6;--warn:#3a2f10;--warnt:#f1cf7a;--bad:#3b1a1a;--badt:#f5a3a3;--hd:#0f766e}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Tahoma,"Segoe UI",system-ui,sans-serif;line-height:1.6}
+.hd{background:var(--hd);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hd);z-index:10}
+.hd h1{font-size:20px;margin:0}
+.hb{border:0;background:rgba(255,255,255,.2);color:#fff;width:40px;height:40px;border-radius:50%;font-size:18px;cursor:pointer}
+#app{max-width:480px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px}
+.card.c{cursor:pointer}
+h2{font-size:17px;margin:0 0 10px}
+.btn{display:block;width:100%;border:0;background:var(--ac);color:var(--act);padding:14px;border-radius:13px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;margin-top:10px}
+.btn.o{background:none;color:var(--ac);border:2px solid var(--ac)}.btn.b{padding:20px;font-size:19px}.btn.d{background:var(--bad);color:var(--badt)}
+.bk{border:0;background:none;color:var(--ac);font:inherit;font-weight:700;cursor:pointer;padding:0 0 10px}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+input,select{width:100%;padding:12px;border:2px solid var(--bd);border-radius:11px;background:var(--bg);color:var(--tx);font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;background:var(--soft);color:var(--softt)}
+.tag.w{background:var(--warn);color:var(--warnt)}.tag.x{background:var(--bad);color:var(--badt)}
+.top{display:flex;justify-content:space-between;gap:8px}
+.mut{color:var(--mut);font-size:13px}.pr{font-weight:800;color:var(--ac)}
+.note{background:var(--warn);color:var(--warnt);border-radius:11px;padding:10px;font-size:13px;margin-top:10px}
+.ok{background:var(--soft);color:var(--softt)}
+.code{font-size:34px;font-weight:800;letter-spacing:8px;text-align:center;margin:8px 0}
+.ph{height:90px;border:2px dashed var(--ac);border-radius:12px;display:grid;place-items:center;color:var(--ac);margin:10px 0;font-size:14px}
+.stars{display:flex;gap:8px;justify-content:center;margin:14px 0}.s{font-size:36px;color:var(--bd);cursor:pointer}.s.on{color:#f59e0b}
+.stat{text-align:center}.stat b{display:block;font-size:26px;color:var(--ac)}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:700;display:none;z-index:20;max-width:90%;text-align:center}
+.mid{text-align:center}
+body{font-family:Tajawal,Tahoma,"Segoe UI",system-ui,sans-serif;background:radial-gradient(700px 380px at 90% -5%,color-mix(in srgb,var(--ac) 16%,transparent),transparent),radial-gradient(600px 380px at 0% 20%,color-mix(in srgb,#6366f1 10%,transparent),transparent),var(--bg);background-attachment:fixed}
+.hd{background:linear-gradient(135deg,var(--hd),color-mix(in srgb,var(--hd) 45%,#4f46e5));color:#fff;padding:16px 18px}.hd h1{font-weight:800}
+.hb{background:rgba(255,255,255,.22);color:#fff;backdrop-filter:blur(6px)}
+.card{border-radius:18px;box-shadow:0 1px 2px rgba(16,49,45,.05),0 10px 26px -14px rgba(16,49,45,.3);transition:transform .15s,box-shadow .15s}
+.card.c:hover{transform:translateY(-2px)}
+.btn{background:linear-gradient(135deg,var(--hd),color-mix(in srgb,var(--hd) 45%,#4f46e5));color:#fff;border-radius:14px;box-shadow:0 10px 20px -10px color-mix(in srgb,var(--hd) 85%,transparent);transition:transform .12s,filter .12s}
+.btn:hover{filter:brightness(1.07)}.btn:active{transform:scale(.98)}
+.btn.o{background:transparent;color:var(--ac);box-shadow:none;border:1.5px solid var(--ac)}.btn.d{background:var(--bad);color:var(--badt);box-shadow:none}
+input,select{border:1.5px solid var(--bd);border-radius:12px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 18%,transparent)}
+.note{border-radius:12px;border-inline-start:4px solid currentColor}.ph{border-radius:14px;border-width:1.5px}
+#toast{border-radius:14px;box-shadow:0 14px 30px -10px rgba(0,0,0,.4)}
+.logo{width:76px;height:76px;border-radius:24px;background:linear-gradient(135deg,var(--hd),#4f46e5);display:grid;place-items:center;font-size:38px;margin:8px auto;box-shadow:0 16px 30px -12px rgba(79,70,229,.6)}
+.dv{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13px;margin:14px 0 4px}.dv::before,.dv::after{content:"";flex:1;height:1px;background:var(--bd)}
+.lk{background:none;border:0;color:var(--ac);font:inherit;font-weight:700;cursor:pointer;margin-top:10px;width:100%}
+</style>
+</head>
+<body>
+<div class="hd"><h1 id="ht">مشوار</h1><button class="hb" id="pb" style="display:none" data-a="go" data-s="prof" aria-label="الملف الشخصي">👤</button></div>
+<div id="app"></div><div id="toast"></div>
+<script>
+var AR=["وسط البلد","مدينة نصر","التجمع","المعادي","الجيزة"],MAXV=500,DC=5,CC=5,PD=100;
+var BAN=["دوا","أدوي","ادوي","سلاح","أسلحة","اسلحة","كيماو","كاش","مخدر","فلوس","نقدي"];
+var T={pending:["منتظر سايق","w"],accepted:["السايق قبل","w"],transit:["في الطريق",""],delivered:["اتسلّم – مهلة اعتراض","w"],released:["اتحررت الفلوس",""],disputed:["اعتراض مفتوح","x"]};
+var O=[{id:1,what:"شنطة لابتوب + شاحن",from:"وسط البلد",to:"المعادي",val:300,fee:45,code:"4821",st:"pending"},
+{id:2,what:"كتب دراسية",from:"مدينة نصر",to:"التجمع",val:150,fee:30,code:"7390",st:"pending"},
+{id:3,what:"هدية صغيرة",from:"الجيزة",to:"وسط البلد",val:200,fee:35,code:"1654",st:"pending"}];
+var P={sum:57.6,n:12,del:12,earn:340},scr="home",ME=null,regm=0,idok=0,Lf={n:"",p:"",w:""},cur=null,R={from:"وسط البلد",to:"المعادي",when:""},ns=0,id=4,ph={};
+var TT={home:"مشوار",cust:"ابعت حاجة",made:"تم الإنشاء",carr:"رايح مشوار",avail:"طلبات على طريقك",det:"تفاصيل الطلب",rate:"التقييم",prof:"الملف الشخصي",login:"مشوار"};
+function $(i){return document.getElementById(i)}
+function v(i){return $(i).value.trim()}
+function e(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function r2(n){return Math.round(n*100)/100}
+function net(o){return r2(o.fee*(100-DC)/100)}function cus(o){return r2(o.fee*CC/100)}function cm(o){return r2(o.fee*(DC+CC)/100)}
+function dep(o){return r2(o.val*0.1)}
+function get(i){return O.filter(function(o){return o.id==i})[0]}
+function sc(o){return (o.from==R.from?1:0)+(o.to==R.to?1:0)}
+function opts(x){return AR.map(function(a){return "<option"+(a==x?" selected":"")+">"+a+"</option>"}).join("")}
+function toast(m){var t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display="none"},2600)}
+function card(o,m){return '<div class="card c" data-a="open" data-id="'+o.id+'"><div class="top"><b>'+e(o.what)+'</b><span class="tag '+T[o.st][1]+'">'+T[o.st][0]+'</span></div><div class="mut">📍 '+e(o.from)+' ← 🏁 '+e(o.to)+'</div><div class="top" style="margin-top:6px"><span>'+(m||"")+'</span><span class="pr">'+o.fee+' ج</span></div></div>'}
+function ml(o){var s=sc(o);return s==2?'<span class="tag">على طريقك تمامًا</span>':s==1?'<span class="tag w">قريب من طريقك</span>':'<span class="tag x">بعيد عن مسارك</span>'}
+function home(){var h='<p class="mut mid">توصّل حاجة في طريقك وتكسب، أو ابعت حاجة تتوصّل أسرع وأرخص</p><button class="btn b" data-a="go" data-s="cust">📦 محتاج أبعت حاجة</button><button class="btn b o" data-a="go" data-s="carr">🚗 رايح مشوار</button><h2 style="margin-top:22px">آخر الطلبات</h2>';
+return h+O.slice(0,5).map(function(o){return card(o)}).join("")}
+function cust(){return '<button class="bk" data-a="go" data-s="home">← رجوع</button><div class="card"><h2>ابعت طلب جديد</h2><label>إيه الحاجة؟</label><input id="w" placeholder="مثلًا: كتاب، شاحن، أوراق"><div class="row"><div><label>منين؟</label><select id="f">'+opts("وسط البلد")+'</select></div><div><label>لحد فين؟</label><select id="t">'+opts("المعادي")+'</select></div></div><div class="row"><div><label>قيمة الحاجة (حد أقصى '+MAXV+' ج)</label><input id="v" type="number" value="100"></div><div><label>أجرة التوصيل (ج)</label><input id="e" type="number" value="30"></div></div><div class="note">هتدفع الأجرة + رسوم خدمة '+CC+'%، والمبلغ بيتعلّق في التطبيق لحد ما تستلم. ممنوع: أدوية، أسلحة، مواد كيميائية، فلوس كاش.</div><button class="btn" data-a="post">أنشئ الطلب</button></div>'}
+function made(){var o=cur;return '<div class="card ok mid"><div style="font-size:32px">✅</div><h2>تم إنشاء الطلب</h2><div>اتعلّق في التطبيق: <b>'+r2(o.fee+cus(o))+' ج</b><br><span class="mut">أجرة '+o.fee+' + رسوم خدمة '+cus(o)+'</span></div><p>كود التسليم (قوله للسايق عند الاستلام):</p><div class="code">'+o.code+'</div></div><button class="btn" data-a="go" data-s="home">رجوع للرئيسية</button>'}
+function carr(){return '<button class="bk" data-a="go" data-s="home">← رجوع</button><div class="card"><h2>سجّل مشوارك</h2><div class="row"><div><label>رايح من</label><select id="rf">'+opts(R.from)+'</select></div><div><label>إلى</label><select id="rt">'+opts(R.to)+'</select></div></div><label>وقت المشوار</label><input id="rw" placeholder="مثلًا: النهاردة 4 لـ 7 مساءً" value="'+e(R.when)+'"><button class="btn" data-a="find">شوف الطلبات اللي على طريقك</button></div>'}
+function avail(){var l=O.filter(function(o){return o.st=="pending"}).sort(function(a,b){return sc(b)-sc(a)});
+return '<button class="bk" data-a="go" data-s="carr">← غيّر المشوار</button><p class="mut">مشوارك: '+R.from+' ← '+R.to+'</p>'+(l.length?l.map(function(o){return card(o,ml(o)+' <span class="mut">صافي ليك '+net(o)+' ج</span>')}).join(""):'<div class="card mid mut">مفيش طلبات متاحة دلوقتي</div>')}
+function det(){var o=cur,p=ph[o.id]||{},h='<button class="bk" data-a="go" data-s="home">← رجوع</button><div class="card"><div class="top"><h2>'+e(o.what)+'</h2><span class="tag '+T[o.st][1]+'">'+T[o.st][0]+'</span></div><div>📍 '+o.from+' ← 🏁 '+o.to+'</div><div class="mut">قيمة الحاجة '+o.val+' ج · الأجرة '+o.fee+' ج</div>';
+if(p.pick)h+='<div class="ph ok">📷 صورة الاستلام ✔ · 📍 الموقع مسجّل</div>';
+if(p.drop)h+='<div class="ph ok">📷 صورة التسليم ✔ · 📍 الموقع مسجّل</div>';
+if(o.st=="pending")h+='<div class="note">كسايق: افتح الطلب وتأكد إنه مش من الممنوعات. هتحط ضمان '+dep(o)+' ج بيرجع لك بعد التسليم السليم، وصافي أجرتك <b>'+net(o)+' ج</b> بعد عمولة '+DC+'%.</div><button class="btn" data-a="acc">اقبل الطلب</button><button class="btn d" data-a="cancel">إلغاء الطلب (كعميل)</button>';
+if(o.st=="accepted")h+='<div class="note">كسايق: صوّر الحاجة عند الاستلام، ده دليل إنها كانت سليمة.</div><button class="btn" data-a="pick">📷 صوّر الحاجة واستلمها</button>';
+if(o.st=="transit")h+='<div class="note ok">كعميل: كود التسليم بتاعك <b>'+o.code+'</b></div><label>كسايق: اكتب كود التسليم</label><input id="cd" maxlength="4" inputmode="numeric" placeholder="٤ أرقام"><button class="btn" data-a="drop">📷 أكّد الكود وصوّر التسليم</button>';
+if(o.st=="delivered")h+='<div class="note">كعميل: الفلوس ('+r2(o.fee+cus(o))+' ج) لسه معلّقة. هتتحرر تلقائيًا بعد ساعة لو مفيش اعتراض.</div><button class="btn" data-a="rel">تمام، استلمت – حرّر الفلوس</button><button class="btn d" data-a="dis">اعتراض</button>';
+if(o.st=="released")h+='<div class="card ok mid" style="margin-top:10px">🎉 اتحوّل للسايق '+net(o)+' ج وضمانه '+dep(o)+' ج رجع له</div><button class="btn" data-a="rate">قيّم التجربة</button>';
+if(o.st=="disputed")h+='<div class="note">الفلوس والضمان متوقفين لحد ما الإدارة تراجع الصور والكود.</div>';
+return h+'</div>'}
+function rate(){var s="";for(var i=1;i<=5;i++)s+='<span class="s'+(i<=ns?" on":"")+'" data-a="star" data-n="'+i+'">★</span>';
+return '<div class="card mid"><h2>التوصيل خلص ✅</h2><p class="mut">قيّم التجربة</p><div class="stars">'+s+'</div><button class="btn" data-a="sendr">إرسال التقييم</button></div>'}
+function prof(){var rel=O.filter(function(o){return o.st=="released"}),pen=O.filter(function(o){return ["accepted","transit","delivered"].indexOf(o.st)>-1});
+var S=function(l){return r2(l.reduce(function(s,o){return s+cm(o)},0))};
+var av=O.reduce(function(s,o){return s+o.fee},0)/O.length,mo=Math.round(PD*av*(DC+CC)/100*30);
+return '<button class="bk" data-a="go" data-s="home">← رجوع</button><div class="card mid"><b>'+e(ME.n)+'</b><div class="mut">'+e(ME.ph)+'</div></div><div class="card"><div class="row"><div class="stat"><b>'+(P.sum/P.n).toFixed(1)+'</b>التقييم</div><div class="stat"><b>'+P.del+'</b>التوصيلات</div></div><div class="stat" style="margin-top:10px"><b>'+r2(P.earn)+' ج</b>أرباح السايق</div><div class="tag" style="margin-top:10px">✔ هوية موثّقة (بطاقة + سيلفي)</div></div>'+'<div class="card mid mut">رسوم الخدمة '+CC+'% على الطلب، وعمولة '+DC+'% بتتخصم من أجرة السايق.</div><button class="btn d" data-a="out">تسجيل الخروج</button>'}
+var V={login:login,home:home,cust:cust,made:made,carr:carr,avail:avail,det:det,rate:rate,prof:prof};
+function go(s){if(!ME)s="login";scr=s;$("app").innerHTML=V[s]();$("ht").textContent=TT[s];$("pb").style.display=ME?"":"none";window.scrollTo(0,0)}
+function sv(){var m={ln:"n",lp:"p",lw:"w"};for(var k in m){var x=$(k);if(x)Lf[m[k]]=x.value.trim()}}
+function login(){var r=regm;return '<div class="mid" style="padding:10px 0"><div class="logo">🛵</div><h2 style="font-size:22px;margin:6px 0">أهلًا بيك في مشوار</h2><p class="mut">وصّل حاجة في طريقك وكسّب، أو ابعت حاجة تتوصّل أسرع</p></div><div class="card"><h2>'+(r?'إنشاء حساب جديد':'تسجيل الدخول')+'</h2>'+(r?'<label>الاسم</label><input id="ln" value="'+e(Lf.n)+'" placeholder="اسمك بالكامل">':'')+'<label>رقم الموبايل</label><input id="lp" type="tel" inputmode="numeric" value="'+e(Lf.p)+'" placeholder="01xxxxxxxxx"><label>كلمة السر</label><input id="lw" type="password" value="'+e(Lf.w)+'" placeholder="٤ أحرف على الأقل">'+(r?'<button class="btn o" data-a="idup">'+(idok?'✔ تم رفع البطاقة والسيلفي':'📷 ارفع صورة البطاقة + سيلفي')+'</button><div class="mut" style="margin-top:6px">توثيق الهوية بالبطاقة والوجه إلزامي لكل المستخدمين.</div>':'')+'<button class="btn" data-a="li">'+(r?'إنشاء الحساب':'دخول')+'</button><button class="lk" data-a="reg">'+(r?'عندي حساب؟ سجّل دخول':'مستخدم جديد؟ أنشئ حساب')+'</button></div><div class="dv">أو جرّب بسرعة</div><button class="btn o" data-a="demo" data-r="c">👤 دخول كعميل تجريبي</button><button class="btn o" data-a="demo" data-r="d">🚗 دخول كسايق تجريبي</button><div class="note">نسخة تجريبية: أي رقم وكلمة سر هتدخلك، ومفيش بيانات حقيقية بتتحفظ.</div>'}
+document.addEventListener("click",function(ev){var b=ev.target.closest("[data-a]");if(!b)return;var a=b.dataset.a,o=cur;
+if(a=="go")go(b.dataset.s);
+else if(a=="reg"){sv();regm=regm?0:1;idok=0;go("login")}
+else if(a=="idup"){sv();idok=1;toast("تم رفع البطاقة والسيلفي (محاكاة)");go("login")}
+else if(a=="demo"){var cu=b.dataset.r=="c";ME={n:cu?"أحمد (عميل تجريبي)":"منى (سايق تجريبي)",ph:cu?"01012345678":"01098765432"};toast("أهلًا "+ME.n);go(cu?"home":"carr")}
+else if(a=="li"){sv();if(Lf.p.length<10)return toast("اكتب رقم موبايل صحيح");if(Lf.w.length<4)return toast("كلمة السر ٤ أحرف على الأقل");if(regm&&!Lf.n)return toast("اكتب اسمك");if(regm&&!idok)return toast("ارفع البطاقة والسيلفي الأول");ME={n:regm?Lf.n:"مستخدم "+Lf.p.slice(-4),ph:Lf.p};Lf={n:"",p:"",w:""};regm=0;idok=0;toast("أهلًا "+ME.n);go("home")}
+else if(a=="out"){ME=null;go("login")}
+else if(a=="open"){cur=get(b.dataset.id);go("det")}
+else if(a=="post"){var w=v("w"),val=+v("v"),fe=+v("e");
+if(!w)return toast("اكتب إيه الحاجة");
+if(BAN.some(function(x){return w.indexOf(x)>-1}))return toast("الحاجة دي من الممنوعات ومينفعش تتوصّل");
+if(val>MAXV)return toast("قيمة الحاجة أكتر من الحد الأقصى "+MAXV+" ج");
+if(fe<10)return toast("أقل أجرة 10 ج");
+cur={id:id++,what:w,from:v("f"),to:v("t"),val:val,fee:fe,code:String(1000+Math.floor(Math.random()*9000)),st:"pending"};O.unshift(cur);go("made")}
+else if(a=="find"){R={from:v("rf"),to:v("rt"),when:v("rw")};go("avail")}
+else if(a=="acc"){o.st="accepted";toast("قبلت الطلب ✅");go("det")}
+else if(a=="cancel"){O=O.filter(function(x){return x!=o});toast("اتلغى الطلب");go("home")}
+else if(a=="pick"){ph[o.id]={pick:1};o.st="transit";go("det")}
+else if(a=="drop"){if(v("cd")!=o.code)return toast("الكود غلط ❌");ph[o.id].drop=1;o.st="delivered";go("det")}
+else if(a=="rel"){o.st="released";P.del++;P.earn+=net(o);toast("اتحررت الفلوس");go("det")}
+else if(a=="dis"){o.st="disputed";go("det")}
+else if(a=="rate"){ns=0;go("rate")}
+else if(a=="star"){ns=+b.dataset.n;go("rate")}
+else if(a=="sendr"){if(!ns)return toast("اختار من 1 لـ 5");P.sum+=ns;P.n++;toast("شكرًا على تقييمك ⭐");go("home")}});
+document.addEventListener("change",function(ev){var i=ev.target.id,x=Math.max(0,Math.min(50,+ev.target.value||0));
+if(i=="dc"){DC=x;go("prof")}if(i=="cc"){CC=x;go("prof")}if(i=="pd"){PD=Math.max(0,+ev.target.value||0);go("prof")}});
+go("login");
+</script>
+</body>
+</html>
